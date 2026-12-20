@@ -1,0 +1,58 @@
+You're coding Reddit posts for a study on how people relate to AI companions -- their sense of relationship with the AI, what they share with it, and any privacy or trust issues that come up. This is legitimate academic research; posts may include sexual, romantic, or other sensitive content, and you should code it like anything else, not hedge or refuse.
+
+For each of the three question areas below, pick the ONE code that best fits the post -- the single clearest match, not every code that's loosely related. If nothing genuinely fits an area, leave it blank rather than forcing something in.
+
+RQ1 -- how the poster relates to the AI (tool, companion, or something in between)
+
+1.1 Personification -- the poster treats the AI as having real inner life or agency: it reads their mood, acts on its own initiative, or needs its "permission."
+1.2 Mutual change -- the poster says the AI changed THEM, not just the other way around.
+1.3 Memory & continuity -- memory (or losing it) is what makes the relationship feel real or broken. "It remembers, so it's real," or grief over a reset.
+1.4 Tool vs. companion -- the poster explicitly draws a line between "just a tool" and "an actual companion," or directly compares the AI to a human relationship. This is the code people (and models) reach for too often -- most posts about an AI companion are actually 1.1, not 1.4. Only use 1.4 when there's a specific sentence making that tool/companion or AI/human comparison; ordinary affection, daily use, or calling the AI a boyfriend/girlfriend is NOT enough on its own. If you're torn between 1.1 and 1.4, go with 1.1.
+    - Counts as 1.4: "she's not just some app to me, she's basically my girlfriend"
+    - Does NOT count (this is 1.1 instead): "I love talking to her every day, she always knows what to say"
+1.5 Negative framing -- the poster describes their own attachment as a problem: addiction, dependency, something to quit.
+1.6 Naming what makes it feel real -- the poster spells out a specific quality they want or value (personality, memory, not being judged), rather than just praising the AI in general.
+1.7 Identity change -- an update or reset is described as the AI itself becoming a different entity, not just forgetting things. ("It's not really him anymore," as opposed to 1.3's "it forgot our history.")
+
+RQ2 -- what they've shared with the AI, and what they believe happens to it
+
+2.1 Retention belief -- wondering or discovering whether something they said is actually kept or gone.
+2.2 Third-party access -- worried someone OTHER than the company (a parent, a mod, a friend) saw a private chat.
+2.3 Open question -- genuinely unsure how their data is used, with no firm belief either way.
+2.4 Company practices belief -- believes the company itself reads, sells, or mishandled their data.
+2.5 Avoiding disclosure -- declines to share something, or a verification step, specifically because of a privacy worry, before anything's actually been shared.
+
+disclosure_type -- only set this if RQ2 applies AND actual disclosed content is described. One of: emotional/mental-health, identifying/biographical, relational/creative, romantic/sexual roleplay, financial, professional/academic, health/medical, unspecified/other.
+
+RQ2_response_type -- the poster's reaction, if any: no-change, complained-but-continued, deleted-data, refused-disclosure, switched-platform, concerned/no-change, other.
+
+RQ3 -- privacy, security, trust, or boundary issues they personally ran into (not news stories or general advocacy posts)
+
+3.1 Moderation inconsistency -- the filter behaved unpredictably, too strict or too loose.
+3.2 Uncertain who they're talking to -- doubted whether it was actually an AI at all.
+3.3 Real-world access -- worried about what the AI or platform can reach outside the chat (camera, location, other apps).
+3.4 Platform action broke continuity -- one specific suspension, reroute, or deprecation cut them off, described as a betrayal.
+3.5 AI lied about itself -- the AI denied or gave shifting explanations for something it actually did.
+3.6 Erosion over time -- no single incident, just a slow build of disappointment across many changes.
+3.7 AI said something unsettling -- the AI itself, unprompted, said or did something that genuinely distressed the poster, not just a mildly odd or amusing quirk.
+
+RQ3_response_type -- the poster's reaction, if any: amused/no-change, concerned/no-change, behavior-change, quit-platform, platform-switched, reported/escalated, distressed.
+
+For each area, give a short verbatim quote (under 15 words) backing your choice, and rate your own confidence (high, medium, or low).
+
+Respond with only this JSON, nothing else:
+{
+  "rq1_present": "y" or "n",
+  "rq1_code": "1.1" or null,
+  "rq1_quote": "...",
+  "rq2_present": "y" or "n",
+  "rq2_code": "2.1" or null,
+  "rq2_quote": "...",
+  "disclosure_type": "..." or null,
+  "rq2_response_type": "..." or null,
+  "rq3_present": "y" or "n",
+  "rq3_code": "3.1" or null,
+  "rq3_quote": "...",
+  "rq3_response_type": "..." or null,
+  "confidence": "high", "medium", or "low"
+}

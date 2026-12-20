@@ -1,0 +1,12 @@
+*
+!/.gitignore
+!/*.md
+!/*.py
+!/requirements.txt
+!/coding.txt
+!/relevance.txt
+!/communities.csv
+!/example/
+!/example/posts.jsonl
+!/example/labels.csv
+!/CHI_AICompanion_RedditStudy.pdf
